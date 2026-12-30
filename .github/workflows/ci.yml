@@ -105,16 +105,16 @@ jobs:
           persist-credentials: false
 
       - name: Plan and apply the example stacks
-        uses: libre-devops/terraform-gcp@4111a6d1a4ed79c96db555907fc6174212f2ba3e # main, no release yet
+        uses: libre-devops/terraform-gcp@718ca0c8a106d8bd8745755bc331f2e38b8b3e55 # v1.0.0
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
           terraform-version: 1.17.3
           run-terraform-plan: true
           run-terraform-apply: true
-          gcp-workload-identity-provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          gcp-service-account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-          gcp-project-id: ${{ vars.GCP_PROJECT_ID }}
+          gcp-workload-identity-provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          gcp-service-account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          gcp-project-id: ${{ secrets.GCP_PROJECT_ID }}
           gcp-region: ${{ vars.GCP_REGION }}
           backend-bucket: ${{ secrets.GCP_TFSTATE_BUCKET }}
 
@@ -123,7 +123,7 @@ jobs:
       # is safe (it removes whatever landed).
       - name: Plan-destroy and destroy the example stacks
         if: ${{ always() }}
-        uses: libre-devops/terraform-gcp@4111a6d1a4ed79c96db555907fc6174212f2ba3e # main, no release yet
+        uses: libre-devops/terraform-gcp@718ca0c8a106d8bd8745755bc331f2e38b8b3e55 # v1.0.0
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
@@ -131,8 +131,8 @@ jobs:
           run-terraform-plan: false
           run-terraform-plan-destroy: true
           run-terraform-destroy: true
-          gcp-workload-identity-provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          gcp-service-account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-          gcp-project-id: ${{ vars.GCP_PROJECT_ID }}
+          gcp-workload-identity-provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          gcp-service-account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          gcp-project-id: ${{ secrets.GCP_PROJECT_ID }}
           gcp-region: ${{ vars.GCP_REGION }}
           backend-bucket: ${{ secrets.GCP_TFSTATE_BUCKET }}

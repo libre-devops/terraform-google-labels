@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Plan-destroy and destroy the example
-        uses: libre-devops/terraform-gcp@4111a6d1a4ed79c96db555907fc6174212f2ba3e # main, no release yet
+        uses: libre-devops/terraform-gcp@718ca0c8a106d8bd8745755bc331f2e38b8b3e55 # v1.0.0
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["${{ inputs.stack }}"]'
@@ -40,8 +40,8 @@ jobs:
           run-terraform-plan: false
           run-terraform-plan-destroy: true
           run-terraform-destroy: true
-          gcp-workload-identity-provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          gcp-service-account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-          gcp-project-id: ${{ vars.GCP_PROJECT_ID }}
+          gcp-workload-identity-provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          gcp-service-account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          gcp-project-id: ${{ secrets.GCP_PROJECT_ID }}
           gcp-region: ${{ vars.GCP_REGION }}
           backend-bucket: ${{ secrets.GCP_TFSTATE_BUCKET }}
