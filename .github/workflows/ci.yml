@@ -105,7 +105,7 @@ jobs:
           persist-credentials: false
 
       - name: Plan and apply the example stacks
-        uses: libre-devops/terraform-gcp@v1 # TODO: pin to the release commit SHA once terraform-gcp 1.0.0 is published
+        uses: libre-devops/terraform-gcp@4111a6d1a4ed79c96db555907fc6174212f2ba3e # main, no release yet
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
@@ -123,7 +123,7 @@ jobs:
       # is safe (it removes whatever landed).
       - name: Plan-destroy and destroy the example stacks
         if: ${{ always() }}
-        uses: libre-devops/terraform-gcp@v1 # TODO: pin to the release commit SHA once terraform-gcp 1.0.0 is published
+        uses: libre-devops/terraform-gcp@4111a6d1a4ed79c96db555907fc6174212f2ba3e # main, no release yet
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
